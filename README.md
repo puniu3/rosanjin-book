@@ -2,14 +2,18 @@
 
 A research project tracing the transformation of Rosanjin's gastronomic discourse 1930-1959, with triangulation from contemporary Japanese cookbooks (NDL), colonial Korean fishery records (NDL + kuksa), wartime food-control publications (NDL), Manchurian/Chinese cookbooks (NDL), and US press coverage (chronicling-america).
 
-## Thesis
+## Thesis (revised after Phase 2 dating)
 
-Rosanjin's 185 aozora-cached essays span two distinct "美食ナショナリズム" registers separated by the wartime silence (1937-45):
+Rosanjin's 185 aozora-cached essays span two distinct "美食ナショナリズム" registers separated by an 11-year **food-discourse silence (1941-1951)** that — crucially — does NOT extend to his pottery writing. He processed the war and occupation through ceramics, not cuisine, then re-emerged with food essays in 1952 when he founded his own postwar magazine 「独歩」.
 
-- **戦前 (1932-39, 星岡誌)**: under the colonial extraction economy, his "Japan is materially blessed" doctrine assumes — but rarely acknowledges — peripheral inputs (朝鮮鯛, 満洲料理書).
-- **戦後 (1947-59, 独歩・芸術新潮)**: after experiencing American/European industrial food directly in 1954, the doctrine reconfigures around the 「家畜食」 metaphor, attacking mass-prepared meals as livestock-feeding.
+- **戦前 (1932-39, 星岡誌→朝日新聞)**: under the colonial extraction economy, his "Japan is materially blessed" doctrine assumes — but rarely acknowledges — peripheral inputs (朝鮮鯛, 満洲料理書).
+- **戦後 (1952-59, 独歩・芸術新潮)**: after experiencing American/European industrial food directly in 1954, the doctrine reconfigures around the 「家畜食」 metaphor, attacking mass-prepared meals as livestock-feeding.
 
-Both registers use the same "持ち味 = 自然" vocabulary, but the named adversary shifts: 味の素 (1933) → カフェテリア食 (1954). Mapping that shift against contemporary food infrastructure is the project's contribution.
+Both registers use the same "持ち味 = 自然" vocabulary, but:
+- the named adversary shifts: 味の素 (1933) → カフェテリア食 (1954)
+- references to wartime experience appear only **retrospectively** (C_wartime tags concentrate in 1952-54, never in 1937-45 itself)
+
+Mapping that shift against contemporary food infrastructure — and showing why the silence was *food-specific*, not just topical avoidance — is the project's contribution.
 
 ## Five axes
 
@@ -21,30 +25,74 @@ Both registers use the same "持ち味 = 自然" vocabulary, but the named adver
 | D | 満洲・中華料理の内地流通 | 1933- | 「化学調味料」内の三分法言及など | NDL 1938「北京料理・西洋料理献立表」(新京中央飯店), 1940「冠珍酒楼食譜：支那料理」 |
 | E | 欧米遭遇 | 1954 cluster | 「アメリカの牛豚」「欧米料理と日本」「フランス料理について」「ハワイの食用蛙」「デンマークのビール」「家畜食に甘んずる多くの人々」(1952) | chronicling-america: "sukiyaki" 1091 hits (peak 1957-63), "Japanese restaurant" 全期; 未probe: frus, dpla |
 
-## Corpus shape
+## Corpus shape (Phase 2 inferred dates applied)
 
-Period × axis cross-tab (works with axis tag in cell):
+The aozora `初出` field was empty for 117/185 works, but **95** of those carry an explicit「（昭和N年）」 paren marker at the end of the body. After running `infer_dates.py`, only 9 essays remain truly undated. `corpus/dated.tsv` is the enriched catalog with `inferred_year` and `dating_evidence` columns.
 
-| period | A | B | C | D | E | F_pottery | untagged | total works |
+### Per-year output (1925-1960)
+
+```
+1927:  1 | #
+1930:  5 | #####
+1931: 17 | #################
+1932: 17 | #################  ← 朝鮮鯛
+1933: 23 | #######################  ← 化学調味料
+1934: 16 | ################
+1935: 23 | #######################
+1936:  2 | ##                     ← FIRST CLIFF: 星岡茶寮解雇
+1937:  0 |
+1938: 12 | ############          ← 朝日新聞 interlude
+1939:  4 | ####
+1940:  1 | #
+1941:  0 |   ┐
+1942:  0 |   │
+1943:  0 |   │  TOTAL SILENCE
+1944:  0 |   │  (太平洋戦争 → 占領期再建)
+1945:  0 |   │
+1946:  1 | # │
+1947:  4 | ####│
+1948:  1 | # │
+1949:  1 | # │
+1950:  0 |   │
+1951:  0 |   ┘
+1952: 11 | ###########           ← 「独歩」創刊で爆発的復帰
+1953: 17 | #################
+1954: 13 | #############         ← 欧米巡遊
+1955:  1 | #
+1957:  1 | #
+1958:  1 | #
+1959:  3 | ###
+1960:  1 | # (遺稿)
+```
+
+The shape is **two-cliff, three-peak**, not the simple "pre-war / silence / post-war" hypothesized initially:
+
+1. **1936 cliff (23→2)**: institutional, not political — Rosanjin was forcibly ejected from 星岡茶寮, his publication venue. Two years before wartime censorship even started.
+2. **1938-40 朝日新聞 interlude**: between the institutional and wartime silences, mainstream newspapers carried him until the Pacific War.
+3. **1941-1951 absolute silence (11 years, mean ~0.6 essays/yr)**: this is the actual "silence", and it bleeds 6 years past the 1945 surrender into postwar reconstruction.
+4. **1952 explosive revival (0→11)**: tied to the founding of his own postwar magazine 「独歩」.
+5. **1954+ 欧米巡遊以後**: post-trip cluster.
+
+### Period × axis (revised)
+
+| period | A | B | C | D | E | F_pot | untagged | works |
 |---|---|---|---|---|---|---|---|---|
-| <1932 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 2 |
-| 1932-36 星岡前期 | 5 | 5 | 0 | 5 | 6 | 4 | 23 | 38 |
-| 1937-45 戦時 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
-| 1947-53 復帰 | 1 | 0 | 1 | 0 | 2 | 1 | 10 | 15 |
-| 1954+ 欧米巡遊 | 0 | 0 | 1 | 0 | 5 | 0 | 4 | 9 |
-| 未詳 | 15 | 9 | 1 | 11 | 14 | 60 | 36 | 117 |
+| 1927-31 助走 | 2 | 1 | 0 | 4 | 5 | 10 | 6 | 23 |
+| 1932-35 星岡黄金期 | 12 | 7 | 0 | 9 | 9 | 27 | 37 | 79 |
+| 1936 第一崖 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 2 |
+| 1938-40 朝日新聞 interlude | 3 | 2 | 0 | 2 | 1 | 3 | 7 | 17 |
+| 1941-51 沈黙 | 1 | 0 | 0 | 0 | 0 | 5 | 1 | 7 |
+| 1952-53 独歩爆発 | 2 | 2 | 2 | 1 | 3 | 10 | 14 | 28 |
+| 1954-60 晩期 | 0 | 2 | 1 | 2 | 10 | 4 | 6 | 20 |
+| 未詳 | 1 | 0 | 0 | 0 | 0 | 4 | 5 | 9 |
 
-**The 1937-45 row of 4 works is the empirical core of the silence hypothesis.**
+(Cell counts use multi-label tags so column totals exceed the works column. Counts must be regenerated from `dated.tsv` after rule changes.)
 
-## Bottleneck: 117 undated essays
-
-Over half of Rosanjin's aozora-cached works carry no `初出` year in the catalog. They will need to be dated by internal evidence:
-- Magazine name mentions (星岡 ≤1936, 独歩 ≥1952, 芸術新潮 ≥1954)
-- Vocabulary anchors (「ラジオ」 ≥1925, 「テレビ」 ≥1953, 「進駐軍」 ≥1945)
-- Personal-historical references (1928 朝鮮渡航, 1954 欧米巡遊, 1936 星岡茶寮解雇)
-- Cross-reference 図書カード via `aozora cite <ref>` for底本 publication info
-
-A dating pass over the 117 works is itself a discrete sub-project (2-3 sessions).
+Notable patterns:
+- **A_korea peaks at 1932-35 (12 essays)**: matches Rosanjin's 1928 朝鮮渡航 + 5-7 year gestation before writing about it
+- **E_west concentrates in 1954-60 (10 essays)**: the 欧米巡遊 cluster
+- **C_wartime tags appear ONLY postwar (2/2/1 in 1952/53/54+)**: he never wrote *about* the war during the war — only retrospectively. The original "戦時の沈黙" axis becomes "戦後の戦時回顧"
+- **1941-51 沈黙の 7 essays は 5/7 が陶器 (F_pottery)**: 戦中-占領期に書かれた数少ない文章は食ではなく陶磁。これは食の沈黙の側面: 食について書けなかったが陶磁については書けた
 
 ## Data quirks worth flagging
 
