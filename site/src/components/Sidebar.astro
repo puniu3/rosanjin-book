@@ -7,7 +7,11 @@ interface Props {
 }
 
 const { items, currentSlug } = Astro.props;
-const home = `${import.meta.env.BASE_URL}`;
+// Astro strips the trailing slash from `base` config, so BASE_URL is e.g.
+// "/rosanjin-book". Normalise and add the separator ourselves so chapter links
+// don't degrade into broken `/rosanjin-book凡例/` form.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
 ---
 <aside class="sidebar" aria-label="目次">
   <a href={home} style="text-decoration:none">
@@ -19,7 +23,7 @@ const home = `${import.meta.env.BASE_URL}`;
       {items.map((c) => (
         <li>
           <a
-            href={`${import.meta.env.BASE_URL}${c.slug}/`}
+            href={`${base}/${c.slug}/`}
             class={c.slug === currentSlug ? 'is-current' : ''}
           >
             {c.navLabel}

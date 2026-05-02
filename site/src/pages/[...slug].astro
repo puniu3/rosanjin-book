@@ -17,7 +17,9 @@ const { Content } = await render(current.entry);
 const neigh = findNeighbours(items, current.slug);
 const prev = neigh.prev;
 const next = neigh.next;
-const base = import.meta.env.BASE_URL;
+// Astro strips the trailing slash from `base` config, so normalise here and
+// always add the separator ourselves when concatenating with a slug.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const figures = await getFiguresForChapter(current.entry.id);
 ---
 <BookLayout
@@ -47,10 +49,10 @@ const figures = await getFiguresForChapter(current.entry.id);
     )}
     <nav class="pager">
       {prev ? (
-        <a class="prev" href={`${base}${prev.slug}/`}>{prev.kindLabel} ／ {prev.title.replace(/^[^—]*—\s*/, '')}</a>
+        <a class="prev" href={`${base}/${prev.slug}/`}>{prev.kindLabel} ／ {prev.title.replace(/^[^—]*—\s*/, '')}</a>
       ) : <span class="spacer"></span>}
       {next ? (
-        <a class="next" href={`${base}${next.slug}/`}>{next.kindLabel} ／ {next.title.replace(/^[^—]*—\s*/, '')}</a>
+        <a class="next" href={`${base}/${next.slug}/`}>{next.kindLabel} ／ {next.title.replace(/^[^—]*—\s*/, '')}</a>
       ) : <span class="spacer"></span>}
     </nav>
   </article>

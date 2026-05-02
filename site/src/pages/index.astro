@@ -3,6 +3,9 @@ import BookLayout from '../layouts/BookLayout.astro';
 import { getChapterIndex } from '../lib/chapters';
 
 const items = await getChapterIndex();
+// Astro strips the trailing slash from `base` config; normalise and add the
+// separator ourselves so chapter links don't degrade into `/rosanjin-book凡例/`.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <BookLayout
   pageTitle="越境する持ち味 — 北大路魯山人と近代日本"
@@ -36,7 +39,7 @@ const items = await getChapterIndex();
       <ol class="landing-toc">
         {items.map((c) => (
           <li>
-            <a href={`${import.meta.env.BASE_URL}${c.slug}/`}>
+            <a href={`${base}/${c.slug}/`}>
               <span class="num">{c.kindLabel}</span>
               {c.title.replace(/^[^—]*—\s*/, '')}
             </a>
@@ -51,7 +54,7 @@ const items = await getChapterIndex();
         本書の本文起草は Anthropic 社の言語モデル <strong>Claude</strong> が行った. 一次資料の探索 — 国立国会図書館デジタルコレクションおよび米国議会図書館 Chronicling America からの戦間期家庭料理書、戦時国民栄養書、1934年陶磁公賣図録、1954年駐米日本大使館特集記事の発掘 — は、人間の研究者が <strong>steroid research suite</strong> (CLI ベースの公的アーカイブ横断ツール群) を介して指示し、引用と論証を一文ずつ検証した. 着手から脱稿まで2026年5月2日の一日で完走した実証実験 (proof-of-concept) であり、AI と一次資料探索ツールの組み合わせが日本語人文書を一日でどこまで運べるかを試す試みである.
       </p>
       <p>
-        詳細な経緯は<a href={`${import.meta.env.BASE_URL}凡例/`}>凡例</a>と<a href={`${import.meta.env.BASE_URL}序章/`}>序章末「本書の成り立ちについて」</a>に記した. 各章の典拠は<a href={`${import.meta.env.BASE_URL}典拠ノート/`}>典拠ノート</a>に PID と CLI コマンド例まで開示している. 読者の独立追跡を歓迎する.
+        詳細な経緯は<a href={`${base}/凡例/`}>凡例</a>と<a href={`${base}/序章/`}>序章末「本書の成り立ちについて」</a>に記した. 各章の典拠は<a href={`${base}/典拠ノート/`}>典拠ノート</a>に PID と CLI コマンド例まで開示している. 読者の独立追跡を歓迎する.
       </p>
     </section>
   </article>
