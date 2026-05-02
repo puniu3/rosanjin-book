@@ -1,0 +1,19 @@
+# Astro / Node
+site/node_modules/
+site/dist/
+site/.astro/
+site/.cache/
+
+# Python research scripts
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright MCP / local screenshots
+.playwright-mcp/
+*.png
+!book/figures/**/*.png

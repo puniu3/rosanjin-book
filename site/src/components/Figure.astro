@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  src: string;
+  caption: string;
+  attribution: string;
+  rights: string;
+}
+const { id, src, caption, attribution, rights } = Astro.props;
+const fullSrc = src.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${src}` : src;
+---
+<figure class="figure" id={id}>
+  <img src={fullSrc} alt={caption} loading="lazy" />
+  <figcaption>
+    <span class="cap">{caption}</span>
+    <span class="attr">{attribution}　／　{rights}</span>
+  </figcaption>
+</figure>

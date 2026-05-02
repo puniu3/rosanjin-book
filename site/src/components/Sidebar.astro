@@ -1,0 +1,31 @@
+---
+import type { ChapterInfo } from '../lib/chapters';
+
+interface Props {
+  items: ChapterInfo[];
+  currentSlug?: string;
+}
+
+const { items, currentSlug } = Astro.props;
+const home = `${import.meta.env.BASE_URL}`;
+---
+<aside class="sidebar" aria-label="目次">
+  <a href={home} style="text-decoration:none">
+    <p class="site-title">越境する持ち味</p>
+    <p class="site-sub">北大路魯山人と近代日本</p>
+  </a>
+  <nav>
+    <ol>
+      {items.map((c) => (
+        <li>
+          <a
+            href={`${import.meta.env.BASE_URL}${c.slug}/`}
+            class={c.slug === currentSlug ? 'is-current' : ''}
+          >
+            {c.navLabel}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</aside>

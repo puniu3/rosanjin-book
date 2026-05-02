@@ -1,0 +1,58 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { getChapterIndex } from '../lib/chapters';
+
+const items = await getChapterIndex();
+---
+<BookLayout
+  pageTitle="越境する持ち味 — 北大路魯山人と近代日本"
+  description="魯山人を「美食随筆家」 という呼称の装置から解放し、植民地経済・戦時動員・市場文化・冷戦文化外交の交差点に置きなおす. AI と公的アーカイブ横断ツールによる一日完走の実証実験."
+  items={items}
+>
+  <article>
+    <header class="landing-hero">
+      <p class="booklabel">新書 ／ 実証実験</p>
+      <h1>越境する持ち味</h1>
+      <p class="subtitle">北大路魯山人と近代日本</p>
+      <p class="author">2026年5月2日 ／ Claude (Anthropic) × steroid research suite</p>
+    </header>
+
+    <p>
+      北大路魯山人 (1883-1959) を「美食随筆家」 という呼称の装置から解放し、植民地経済・戦時動員・市場文化・冷戦文化外交の交差点に置きなおす試み. 青空文庫魯山人 185編の close reading に、国立国会図書館デジタルコレクション と 米国議会図書館 Chronicling America の戦間期~冷戦期の一次資料を triangulation した結果として、序章 + 七章 + 終章で構成される.
+    </p>
+
+    <section class="landing-section">
+      <h2>四つの構造的読みなおし</h2>
+      <ol>
+        <li><strong>植民地構造の三層</strong>: 1907-08軍属 + 1928観察 + 1933物質収奪 (鎌倉星岡窯参考館に数万点の朝鮮古陶)</li>
+        <li><strong>市場との時差</strong>: 1933年「化学調味料」 批判は1927年既統合の市場実態に対して6年遅れ. 1941年戦時国民栄養書に修辞流出.</li>
+        <li><strong>十八年連続の経済戦略</strong>: 1934公賣 → 1936解雇 → 1948法人化 (魯山人工芸処) → 1952独歩誌爆発</li>
+        <li><strong>冷戦文化外交の二層構造</strong>: 1954-02 駐米大使館の「正統日本」 テンプレート vs 1954-12 NY「都」 の素人すきやき. 魯山人は両極を同時に経験.</li>
+      </ol>
+    </section>
+
+    <section class="landing-section">
+      <h2>目次</h2>
+      <ol class="landing-toc">
+        {items.map((c) => (
+          <li>
+            <a href={`${import.meta.env.BASE_URL}${c.slug}/`}>
+              <span class="num">{c.kindLabel}</span>
+              {c.title.replace(/^[^—]*—\s*/, '')}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="landing-section">
+      <h2>本書について</h2>
+      <p>
+        本書の本文起草は Anthropic 社の言語モデル <strong>Claude</strong> が行った. 一次資料の探索 — 国立国会図書館デジタルコレクションおよび米国議会図書館 Chronicling America からの戦間期家庭料理書、戦時国民栄養書、1934年陶磁公賣図録、1954年駐米日本大使館特集記事の発掘 — は、人間の研究者が <strong>steroid research suite</strong> (CLI ベースの公的アーカイブ横断ツール群) を介して指示し、引用と論証を一文ずつ検証した. 着手から脱稿まで2026年5月2日の一日で完走した実証実験 (proof-of-concept) であり、AI と一次資料探索ツールの組み合わせが日本語人文書を一日でどこまで運べるかを試す試みである.
+      </p>
+      <p>
+        詳細な経緯は<a href={`${import.meta.env.BASE_URL}凡例/`}>凡例</a>と<a href={`${import.meta.env.BASE_URL}序章/`}>序章末「本書の成り立ちについて」</a>に記した. 各章の典拠は<a href={`${import.meta.env.BASE_URL}典拠ノート/`}>典拠ノート</a>に PID と CLI コマンド例まで開示している. 読者の独立追跡を歓迎する.
+      </p>
+    </section>
+  </article>
+</BookLayout>

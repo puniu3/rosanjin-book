@@ -1,0 +1,57 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import Figure from '../components/Figure.astro';
+import { getChapterIndex, findNeighbours, getFiguresForChapter } from '../lib/chapters';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const items = await getChapterIndex();
+  return items.map((c) => ({
+    params: { slug: c.slug },
+    props: { current: c, items },
+  }));
+}
+
+const { current, items } = Astro.props;
+const { Content } = await render(current.entry);
+const neigh = findNeighbours(items, current.slug);
+const prev = neigh.prev;
+const next = neigh.next;
+const base = import.meta.env.BASE_URL;
+const figures = await getFiguresForChapter(current.entry.id);
+---
+<BookLayout
+  pageTitle={current.title}
+  description={`${current.kindLabel}: ${current.title}`}
+  items={items}
+  currentSlug={current.slug}
+>
+  <article>
+    <header class="chapter-opener">
+      <p class="kind">{current.kindLabel}</p>
+    </header>
+    <Content />
+    {figures.length > 0 && (
+      <section class="figure-strip" aria-label="図版">
+        <h2 class="figure-strip-heading">図版</h2>
+        {figures.map((f) => (
+          <Figure
+            id={f.id}
+            src={`/${f.out_path.replace(/^figures\//, 'figures/')}`}
+            caption={f.caption_ja}
+            attribution={f.attribution_ja}
+            rights={f.rights}
+          />
+        ))}
+      </section>
+    )}
+    <nav class="pager">
+      {prev ? (
+        <a class="prev" href={`${base}${prev.slug}/`}>{prev.kindLabel} ／ {prev.title.replace(/^[^—]*—\s*/, '')}</a>
+      ) : <span class="spacer"></span>}
+      {next ? (
+        <a class="next" href={`${base}${next.slug}/`}>{next.kindLabel} ／ {next.title.replace(/^[^—]*—\s*/, '')}</a>
+      ) : <span class="spacer"></span>}
+    </nav>
+  </article>
+</BookLayout>
