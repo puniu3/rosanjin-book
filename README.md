@@ -1,6 +1,25 @@
 # 北大路魯山人を軸に読む近代日本美食言説の越境史
 
+> Steroid Research Suite を用いた一次資料横断調査の **実証実験 (proof-of-concept)** の一例.
+> 着手日: 2026-05-02 (1日完走). 同 `~/steroid/research/` 配下の `great-depression/` `kimchi-japan/` と並列の位置付け.
+
 A research project tracing the transformation of Rosanjin's gastronomic discourse 1930-1959, with triangulation from contemporary Japanese cookbooks (NDL), colonial Korean fishery records (NDL + kuksa), wartime food-control publications (NDL), Manchurian/Chinese cookbooks (NDL), and US press coverage (chronicling-america).
+
+## 実証実験としての位置付け
+
+通常の steroid suite の使い方は「研究テーマ → ツールで一次資料収集」 (順方向). 本プロジェクトはその **逆方向の実験**. 既に手元に cache されている aozora 全文 (1.7GB) から研究テーマを発掘するところから始めた. 北大路魯山人185編が「美食の越境」 という他では成立しにくい角度を支える単一作家コーパスとして抽出された.
+
+実証された Steroid 利用パターン:
+
+- **aozora cache の grep ベース close reading** (axis別タグ付け、二崖三峰の corpus shape 抽出)
+- **ndl --json search / ndl ocr** (戦間期家庭料理書、戦時国民栄養書、1934公賣図録 PID 1118690 の発見)
+- **kuksa 직원록자료の negative finding** (1907-08 韓国駐箚軍は標準DBに乗らないという発見も成果)
+- **chronicling-america** (1944 Gila News-Courier 戦時収容所新聞、1954-02 Washington Star 駐米大使館特集、1957 sukiyaki ピーク3形態)
+- **gallica の限界の確認** (cross-document 全文検索 CLI 不可 → 米国側 chronicling-america で間接補強)
+
+最終成果物:
+- 学術版: `drafts/synthesis_v3.md` (270行, 12セクション)
+- 一般読者版 (新書化): `book/` (本文約 54,700字 + 典拠ノート約 7,300字, 12 commits)
 
 ## Thesis (revised after Phase 2 dating)
 
@@ -103,7 +122,7 @@ Notable patterns:
 ## Layout
 
 ```
-~/research/rosanjin/
+~/steroid/research/rosanjin/
 ├── README.md              ← this file
 ├── build_catalog.py       ← regenerates catalog.tsv from aozora cache
 ├── corpus/
@@ -133,7 +152,7 @@ Notable patterns:
 ## Re-running the catalog
 
 ```sh
-cd ~/research/rosanjin && python3 build_catalog.py
+cd ~/steroid/research/rosanjin && python3 build_catalog.py
 ```
 
 Reads from `~/.cache/aozora/text/001403/`. Re-tag rules live in `build_catalog.py` `AXES_CORE` and `tag_axes()`. Edit and re-run if a tag is too noisy.
